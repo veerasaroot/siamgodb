@@ -1,0 +1,17 @@
+@extends('layouts.site')
+
+@section('title', 'แก้ไขเกม — SiamGoDB')
+
+@section('content')
+<div class="container-app py-10">
+    <div class="mb-6">
+        <a href="{{ route('games.show', $game) }}" class="text-sm font-medium text-navy-600 hover:text-accent"><i class="fa-solid fa-arrow-left mr-1.5"></i>กลับไปหน้าเกม</a>
+        <h1 class="mt-2 text-3xl font-bold text-navy-800">แก้ไขเกม</h1>
+        <p class="mt-1 text-sm text-slate-500">{{ $game->title }}</p>
+    </div>
+
+    <form method="POST" action="{{ route('games.update', $game) }}" class="space-y-6">
+        @include('games._form', ['mode' => 'edit'])
+    </form>
+</div>
+@endsection
