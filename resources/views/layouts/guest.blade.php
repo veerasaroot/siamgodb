@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'SiamGoDB — ฐานข้อมูลโกะไทย' }}</title>
+
+    @include('partials.meta')
+
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="apple-touch-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">

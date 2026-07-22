@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'นักเล่น — SiamGoDB')
+@section('meta_description', 'รายชื่อนักเล่นหมากล้อมไทยพร้อมสถิติ ระดับฝีมือ และจำนวนเกม — ค้นหาและดูโปรไฟล์นักเล่นแต่ละคนบน SiamGoDB')
 
 @section('content')
 <div class="container-app py-10">

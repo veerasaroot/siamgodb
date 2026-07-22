@@ -1,6 +1,8 @@
 @extends('layouts.site')
 
 @section('title', $game->title.' — SiamGoDB')
+@section('og_type', 'article')
+@section('meta_description', $game->black_player.' ('.($game->black_rank ?: '-').') พบ '.$game->white_player.' ('.($game->white_rank ?: '-').')'.($game->event ? ' · '.$game->event : '').' · ผล '.$game->winnerLabel().'. ดูกระดานเดินหมากและดาวน์โหลดไฟล์ SGF ที่ SiamGoDB')
 
 @section('content')
 <div class="container-app py-8">

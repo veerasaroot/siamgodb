@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'คลังเกม — SiamGoDB')
+@section('meta_description', 'คลังเกมหมากล้อม (โกะ) ของนักกีฬาไทย — ค้นหาตามชื่อผู้เล่น รายการแข่ง หรือขนาดกระดาน พร้อมกระดานเดินหมากและไฟล์ SGF บน SiamGoDB')
 
 @section('content')
 <div class="container-app py-10">

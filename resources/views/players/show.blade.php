@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', $name.' — นักเล่น SiamGoDB')
+@section('meta_description', 'สถิติและเกมหมากล้อมทั้งหมดของ '.$name.($stats['rank'] ? ' (ระดับ '.$stats['rank'].')' : '').' — '.$stats['total'].' เกม ชนะ '.$stats['wins'].' บน SiamGoDB')
 
 @section('content')
 <div class="container-app py-8">
