@@ -11,7 +11,22 @@ export default function registerPlayerSearch(Alpine) {
             return (this.$refs.input?.value || '').trim();
         },
 
+        rankField() {
+            return rankTargetId ? document.getElementById(rankTargetId) : null;
+        },
+
+        // ล็อก/ปลดล็อกช่องระดับ (readonly + สีเทา) — ค่ายังถูกส่งไปบันทึกได้
+        setRankLocked(locked) {
+            const rt = this.rankField();
+            if (!rt) return;
+            rt.readOnly = locked;
+            rt.classList.toggle('rank-locked', locked);
+            rt.title = locked ? 'ระดับดึงจากโปรไฟล์ผู้เล่น — แก้ไขได้ที่หน้าโปรไฟล์นักเล่น' : '';
+        },
+
         onInput() {
+            // พิมพ์ชื่อใหม่ = ยังไม่ได้เลือกผู้เล่นเดิม → ปลดล็อกช่องระดับ
+            this.setRankLocked(false);
             this.open = true;
             clearTimeout(this.timer);
             this.timer = setTimeout(() => this.fetchResults(), 250);
@@ -34,9 +49,11 @@ export default function registerPlayerSearch(Alpine) {
 
         choose(p) {
             this.$refs.input.value = p.name;
-            if (rankTargetId && p.rank) {
-                const rt = document.getElementById(rankTargetId);
-                if (rt) rt.value = p.rank;
+            const rt = this.rankField();
+            if (rt) {
+                if (p.rank) rt.value = p.rank;
+                // ผู้เล่นที่มีอยู่แล้ว → ล็อกช่องระดับ (แก้ที่โปรไฟล์นักเล่นแทน)
+                this.setRankLocked(true);
             }
             this.results = [];
             this.open = false;

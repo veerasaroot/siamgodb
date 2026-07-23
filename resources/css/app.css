@@ -79,3 +79,11 @@
 .swal2-styled { border-radius: 9999px !important; font-weight: 600; }
 .swal2-styled:focus { box-shadow: 0 0 0 4px rgba(26, 71, 127, 0.2) !important; }
 .siam-toast { border-radius: 0.9rem !important; }
+
+/* ช่องระดับที่ถูกล็อก (เลือกผู้เล่นเดิม) — สีเทา แก้ไขไม่ได้ */
+.rank-locked {
+    background-color: #e2e8f0 !important;
+    color: #64748b !important;
+    cursor: not-allowed;
+    box-shadow: none !important;
+}
