@@ -38,7 +38,7 @@
     </form>
 
     {{-- ผลลัพธ์ (สลับเนื้อหาด้วย AJAX) --}}
-    <div id="games-results" class="mt-6 transition-opacity">
+    <div id="games-results" data-ajax-region class="mt-6 transition-opacity">
         @include('games._results')
     </div>
 </div>

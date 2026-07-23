@@ -26,7 +26,7 @@
     </form>
 
     {{-- ผลลัพธ์ (สลับเนื้อหาด้วย AJAX) --}}
-    <div id="players-results" class="transition-opacity">
+    <div id="players-results" data-ajax-region class="transition-opacity">
         @include('players._results')
     </div>
 </div>

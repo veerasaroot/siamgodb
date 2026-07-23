@@ -2,6 +2,8 @@
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
+import './loader';
+
 import Alpine from 'alpinejs';
 
 import './goban';
