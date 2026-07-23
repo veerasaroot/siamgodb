@@ -8,23 +8,43 @@
     <a href="{{ route('players.index') }}" class="text-sm font-medium text-navy-600 hover:text-accent"><i class="fa-solid fa-arrow-left mr-1.5"></i>กลับสู่รายชื่อนักเล่น</a>
 
     {{-- หัวโปรไฟล์ --}}
+    @php $displayRank = $profile?->rank ?: $stats['rank']; @endphp
     <div class="card mt-4 overflow-hidden">
-        <div class="bg-gradient-to-br from-navy-600 to-navy-700 p-6 text-white sm:p-8">
+        <div class="relative bg-gradient-to-br from-navy-600 to-navy-700 p-6 text-white sm:p-8">
+            @auth
+                <a href="{{ route('players.edit', $name) }}" class="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium ring-1 ring-white/20 hover:bg-white/25">
+                    <i class="fa-solid fa-pen mr-1"></i>แก้ไขโปรไฟล์
+                </a>
+            @endauth
             <div class="flex items-center gap-5">
-                <span class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-white/15 text-3xl font-bold ring-1 ring-white/20">
-                    {{ mb_substr($name, 0, 1) }}
+                <span class="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white/15 text-3xl font-bold ring-1 ring-white/20">
+                    @if ($profile?->avatarUrl())
+                        <img src="{{ $profile->avatarUrl() }}" alt="{{ $name }}" class="h-full w-full object-cover">
+                    @else
+                        {{ mb_substr($name, 0, 1) }}
+                    @endif
                 </span>
                 <div>
                     <h1 class="text-2xl font-bold sm:text-3xl">{{ $name }}</h1>
                     <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
-                        @if ($stats['rank'])
-                            <span class="chip bg-gold text-navy-800">ระดับ {{ $stats['rank'] }}</span>
+                        @if ($displayRank)
+                            <span class="chip bg-gold text-navy-800">ระดับ {{ $displayRank }}</span>
                         @endif
                         <span class="chip bg-white/15 text-white ring-1 ring-white/20">{{ $stats['total'] }} เกม</span>
                         @if ($stats['winRate'] !== null)
                             <span class="chip bg-white/15 text-white ring-1 ring-white/20">อัตราชนะ {{ $stats['winRate'] }}%</span>
                         @endif
+                        @if ($profile?->country)
+                            <span class="chip bg-white/15 text-white ring-1 ring-white/20"><i class="fa-solid fa-location-dot mr-1"></i>{{ $profile->country }}</span>
+                        @endif
                     </div>
+                    @if ($profile?->affiliation || $profile?->birth_year)
+                        <p class="mt-2 text-sm text-navy-100">
+                            @if ($profile->affiliation)<span><i class="fa-solid fa-people-group mr-1"></i>{{ $profile->affiliation }}</span>@endif
+                            @if ($profile->affiliation && $profile->birth_year) · @endif
+                            @if ($profile->birth_year)<span>เกิดปี {{ $profile->birth_year }}</span>@endif
+                        </p>
+                    @endif
                 </div>
             </div>
         </div>
@@ -44,6 +64,13 @@
             @endforeach
         </div>
     </div>
+
+    @if ($profile?->bio)
+        <div class="card mt-6 p-6">
+            <h2 class="mb-3 text-lg font-bold text-navy-800">ประวัติ</h2>
+            <div class="whitespace-pre-line leading-relaxed text-slate-700">{{ $profile->bio }}</div>
+        </div>
+    @endif
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {{-- เกมของนักเล่น --}}

@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Models\Player;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PlayerController extends Controller
 {
@@ -54,6 +57,7 @@ class PlayerController extends Controller
                 'name' => $p['name'],
                 'rank' => $p['rank'],
                 'games' => $p['games'],
+                'avatar' => $p['avatar'] ?? null,
             ])
             ->values();
 
@@ -80,7 +84,81 @@ class PlayerController extends Controller
             'games' => $games,
             'stats' => $this->statsFor($games, $name),
             'opponents' => $this->opponentsOf($games, $name),
+            'profile' => Player::firstWhere('name', $name),
         ]);
+    }
+
+    /**
+     * ฟอร์มแก้ไขข้อมูลนักเล่น (ต้องเข้าสู่ระบบ).
+     */
+    public function editProfile(string $name)
+    {
+        $games = Game::where('black_player', $name)->orWhere('white_player', $name)->get();
+        abort_if($games->isEmpty(), 404);
+
+        $player = Player::firstOrNew(['name' => $name]);
+        if (blank($player->rank)) {
+            $player->rank = $this->statsFor($games, $name)['rank'];
+        }
+
+        return view('players.edit', ['player' => $player, 'name' => $name]);
+    }
+
+    /**
+     * บันทึกข้อมูลนักเล่น — รองรับอัปโหลดรูป และเปลี่ยนชื่อ (อัปเดตในทุกเกมด้วย).
+     */
+    public function updateProfile(Request $request, string $name)
+    {
+        abort_unless(
+            Game::where('black_player', $name)->orWhere('white_player', $name)->exists(),
+            404
+        );
+
+        $player = Player::firstOrNew(['name' => $name]);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120', Rule::unique('players', 'name')->ignore($player->id)],
+            'rank' => ['nullable', 'string', 'max:20'],
+            'country' => ['nullable', 'string', 'max:60'],
+            'affiliation' => ['nullable', 'string', 'max:120'],
+            'birth_year' => ['nullable', 'integer', 'between:1900,'.date('Y')],
+            'bio' => ['nullable', 'string', 'max:3000'],
+            'avatar' => ['nullable', 'image', 'max:4096'],
+        ], [], [
+            'name' => 'ชื่อ', 'avatar' => 'รูปโปรไฟล์', 'birth_year' => 'ปีเกิด',
+        ]);
+
+        // รูปโปรไฟล์
+        if ($request->hasFile('avatar')) {
+            if ($player->avatar_path) {
+                Storage::disk('public')->delete($player->avatar_path);
+            }
+            $player->avatar_path = $request->file('avatar')->store('players', 'public');
+        } elseif ($request->boolean('remove_avatar') && $player->avatar_path) {
+            Storage::disk('public')->delete($player->avatar_path);
+            $player->avatar_path = null;
+        }
+
+        $newName = trim($data['name']);
+        $oldName = $name;
+
+        $player->fill([
+            'name' => $newName,
+            'rank' => $data['rank'] ?? null,
+            'country' => $data['country'] ?? null,
+            'affiliation' => $data['affiliation'] ?? null,
+            'birth_year' => $data['birth_year'] ?? null,
+            'bio' => $data['bio'] ?? null,
+        ])->save();
+
+        // เปลี่ยนชื่อ → อัปเดตในทุกเกมเพื่อคงการเชื่อมโยงสถิติ
+        if ($newName !== $oldName) {
+            Game::where('black_player', $oldName)->update(['black_player' => $newName]);
+            Game::where('white_player', $oldName)->update(['white_player' => $newName]);
+        }
+
+        return redirect()->route('players.show', $newName)
+            ->with('status', 'อัปเดตข้อมูลนักเล่นเรียบร้อยแล้ว');
     }
 
     /**
@@ -165,9 +243,16 @@ class PlayerController extends Controller
                 }
             });
 
-        return collect($players)->map(function ($p) {
+        $profiles = Player::all()->keyBy('name');
+
+        return collect($players)->map(function ($p) use ($profiles) {
             $p['rank'] = $this->mostCommon($p['ranks']);
             unset($p['ranks']);
+
+            $prof = $profiles->get($p['name']);
+            $p['rank'] = $prof && $prof->rank ? $prof->rank : $p['rank']; // ระดับที่ตั้งเองมาก่อน
+            $p['avatar'] = $prof ? $prof->avatarUrl() : null;
+
             return $p;
         })->values();
     }

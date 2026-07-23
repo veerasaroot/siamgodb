@@ -14,8 +14,12 @@
         @foreach ($players as $p)
             <a href="{{ route('players.show', $p['name']) }}"
                class="card group flex items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-cardHover">
-                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy-600 text-lg font-bold text-white">
-                    {{ mb_substr($p['name'], 0, 1) }}
+                <span class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-navy-600 text-lg font-bold text-white">
+                    @if (! empty($p['avatar']))
+                        <img src="{{ $p['avatar'] }}" alt="{{ $p['name'] }}" class="h-full w-full object-cover">
+                    @else
+                        {{ mb_substr($p['name'], 0, 1) }}
+                    @endif
                 </span>
                 <div class="min-w-0 flex-1">
                     <p class="truncate font-semibold text-navy-800 group-hover:text-accent">{{ $p['name'] }}</p>

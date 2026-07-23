@@ -26,7 +26,14 @@ Route::get('/games', [GameController::class, 'index'])->name('games.index');
 // โปรไฟล์นักเล่น (สาธารณะ) — {name} รับชื่อผู้เล่นแบบ url-encoded
 Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
 Route::get('/players/search', [PlayerController::class, 'search'])->name('players.search');
-Route::get('/players/{name}', [PlayerController::class, 'show'])->name('players.show')->where('name', '.+');
+
+// แก้ไขข้อมูลนักเล่น (ต้องเข้าสู่ระบบ)
+Route::middleware('auth')->group(function () {
+    Route::get('/players/{name}/edit', [PlayerController::class, 'editProfile'])->name('players.edit')->where('name', '[^/]+');
+    Route::put('/players/{name}', [PlayerController::class, 'updateProfile'])->name('players.update')->where('name', '[^/]+');
+});
+
+Route::get('/players/{name}', [PlayerController::class, 'show'])->name('players.show')->where('name', '[^/]+');
 
 // ต้องเข้าสู่ระบบก่อนจึงจะลง/แก้ไขเกมได้
 Route::middleware('auth')->group(function () {

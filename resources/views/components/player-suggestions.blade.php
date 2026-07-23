@@ -8,7 +8,10 @@
         <button type="button" @click="choose(p)"
                 class="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-navy-50">
             <span class="flex items-center gap-2">
-                <span class="grid h-6 w-6 place-items-center rounded-full bg-navy-600 text-[10px] font-bold text-white" x-text="p.name.charAt(0)"></span>
+                <span class="grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-full bg-navy-600 text-[10px] font-bold text-white">
+                    <template x-if="p.avatar"><img :src="p.avatar" alt="" class="h-full w-full object-cover"></template>
+                    <template x-if="!p.avatar"><span x-text="p.name.charAt(0)"></span></template>
+                </span>
                 <span class="font-medium text-navy-800" x-text="p.name"></span>
             </span>
             <span class="shrink-0 text-xs text-slate-400">
