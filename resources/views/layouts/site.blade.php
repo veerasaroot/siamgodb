@@ -35,6 +35,7 @@
                     <a href="{{ route('games.index') }}" class="hover:text-white">คลังเกม</a>
                     <a href="{{ route('players.index') }}" class="hover:text-white">นักเล่น</a>
                     <a href="{{ route('games.create') }}" class="hover:text-white">ลงเกมใหม่</a>
+                    <a href="{{ route('katasensei') }}" class="hover:text-white">KataSensei</a>
                 </nav>
             </div>
             <p class="mt-8 text-xs text-navy-300">

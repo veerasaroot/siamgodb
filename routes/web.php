@@ -23,6 +23,9 @@ Route::get('/', function () {
 // เปิดให้ทุกคนดูรายการเกมได้
 Route::get('/games', [GameController::class, 'index'])->name('games.index');
 
+// แนะนำโปรแกรมรีวิวเกม KataSensei (หน้าสาธารณะ)
+Route::view('/katasensei', 'katasensei')->name('katasensei');
+
 // โปรไฟล์นักเล่น (สาธารณะ) — {name} รับชื่อผู้เล่นแบบ url-encoded
 Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
 Route::get('/players/search', [PlayerController::class, 'search'])->name('players.search');

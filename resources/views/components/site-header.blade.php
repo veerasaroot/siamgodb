@@ -3,6 +3,7 @@
     ['label' => 'คลังเกม', 'route' => 'games.index', 'active' => request()->routeIs('games.index') || request()->routeIs('games.show')],
     ['label' => 'นักเล่น', 'route' => 'players.index', 'active' => request()->routeIs('players.*')],
     ['label' => 'ลงเกมใหม่', 'route' => 'games.create', 'active' => request()->routeIs('games.create')],
+    ['label' => 'KataSensei', 'route' => 'katasensei', 'active' => request()->routeIs('katasensei')],
 ]; @endphp
 
 <header x-data="{ mobile: false }" class="sticky top-0 z-40 bg-navy-600 text-white shadow-lg shadow-navy-900/10">
